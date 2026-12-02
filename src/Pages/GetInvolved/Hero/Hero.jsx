@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import greaterImg from "../../../assets/images/greater.png";
 
 const Hero = () => (
   <div className="w-screen lg:min-h-[800px] mt-[5rem] bg-white flex justify-center items-center font-Inter">
@@ -25,10 +24,10 @@ const Hero = () => (
           <p>Our program is taking shape—join us in making a difference!</p>
         </div>
 
-        {/* ────────────── 3-Column CTA List ────────────── */}
-        <div className="xl:mt-[40px] grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-24 mb-[4rem] lg:mb-0">
+        {/* ────────────── 4-Column CTA List ────────────── */}
+        <div className="xl:mt-[40px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-4 mb-[4rem] lg:mb-0">
           {/* 01 ─ Donation */}
-          <div className="relative md:ml-6">
+          <div className="relative px-4 lg:px-6">
             <h1 className="text-[2rem] md:text-[2.5rem] font-bold text-[#646464]">
               01
             </h1>
@@ -45,14 +44,13 @@ const Hero = () => (
               className="flex items-center mt-1 font-bold text-[0.875rem] hover:underline focus:underline text-[#006699]"
             >
               More Details
-              {/* <img src={greaterImg} alt="" className="ml-2 w-2 h-2" /> */}
             </button>
 
-            <div className="absolute top-0 right-0 h-full w-px bg-[#646464]" />
+            <div className="absolute top-0 right-0 h-full w-px bg-[#646464] hidden lg:block" />
           </div>
 
           {/* 02 ─ Volunteer / Careers */}
-          <div className="relative">
+          <div className="relative px-4 lg:px-6">
             <h1 className="text-[2rem] md:text-[2.5rem] font-bold text-[#646464]">
               02
             </h1>
@@ -63,14 +61,13 @@ const Hero = () => (
               className="flex items-center mt-1 font-bold text-[0.875rem] hover:underline focus:underline text-[#006699]"
             >
               More Details
-              {/* <img src={greaterImg} alt="" className="ml-2 w-2 h-2" /> */}
             </Link>
 
-            <div className="absolute top-0 right-0 h-full w-px bg-[#646464]" />
+            <div className="absolute top-0 right-0 h-full w-px bg-[#646464] hidden lg:block" />
           </div>
 
           {/* 03 ─ Encourage others */}
-          <div className="relative">
+          <div className="relative px-4 lg:px-6">
             <h1 className="text-[2rem] md:text-[2.5rem] font-bold text-[#646464]">
               03
             </h1>
@@ -78,6 +75,25 @@ const Hero = () => (
               Encourage others to donate
             </p>
             <p className="text-[1rem] text-[#646464]">or volunteer</p>
+
+            <div className="absolute top-0 right-0 h-full w-px bg-[#646464] hidden lg:block" />
+          </div>
+
+          {/* 04 ─ Current Campaign */}
+          <div className="relative px-4 lg:px-6">
+            <h1 className="text-[2rem] md:text-[2.5rem] font-bold text-[#646464]">
+              04
+            </h1>
+            <p className="text-[1rem] text-[#646464]">Current Campaign</p>
+            <a
+              href="https://drive.google.com/file/d/1jVazuRQbGDJ112nxQw-tpTYGhe7bpRhP/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="More details about the current campaign"
+              className="flex items-center mt-1 font-bold text-[0.875rem] hover:underline focus:underline text-[#006699]"
+            >
+              More Details
+            </a>
           </div>
         </div>
       </div>
