@@ -3,11 +3,16 @@ import Volunteer2 from "../../../assets/images/About-Us/Aruna-G.jpg";
 import Volunteer3 from "../../../assets/images/About-Us/Jing-M.jpg";
 import Volunteer4 from "../../../assets/images/About-Us/Ibrahima-D.jpg";
 import Volunteer5 from "../../../assets/images/About-Us/Abdul-K.jpg";
-import Volunteer6 from "../../../assets/images/About-Us/Jamie-G.jpg";
+import RobKing from "../../../assets/images/About-Us/Rob-King.png";
+import ThereseCagle from "../../../assets/images/About-Us/Therese-Cagle.jpeg";
 
+import { useState } from "react";
 import { FaLinkedinIn } from "react-icons/fa";
+import { IoIosArrowDown } from "react-icons/io";
 import { IoLocationOutline } from "react-icons/io5";
 import ImageFrame from "../../../Components/ImageFrame/ImageFrame";
+
+const BIO_PREVIEW_WORDS = 40;
 
 const volunteers = [
   {
@@ -72,65 +77,115 @@ const volunteers = [
   },
   {
     id: 6,
-    name: "Jamie Gibson",
-    jobTitle: "Marketing Lead",
-    location: "Seattle, USA",
-    image: Volunteer6,
+    name: "Rob King",
+    jobTitle: "Fractional Human Resources Director",
+    location: "Indiana, USA",
+    image: RobKing,
     content1:
-      "Jamie Gibson has been with the KeelWorks Foundation since 2024, serving in marketing leadership roles. A graduate of Bryn Mawr College, Jamie built her career at Microsoft, where she contributed to major initiatives including Windows 10, System Center, Microsoft Advertising, and MSN. Based in Seattle, she currently leads KeelWorks’ marketing team and oversees the organization’s marketing strategy and initiatives.",
+      "Rob King is an Indiana-based certified Human Resources practitioner and leadership coach with more than two decades of experience spanning healthcare administration, enterprise HR technology, and strategic partner ecosystems. He serves as a Fractional Human Resources Director for KeelWorks and works full time as Director of Partner Engagement (Core HR, Payroll, and AI Technology) at SpinifexIT. He is also the Founder and Owner of Coach Onward, LLC, a solution-focused coaching practice.\n\nRob holds an MS in Human Resources Development from Indiana State University, alongside SPHR, ICF ACC, Erickson Solution-Focused Coaching, Qualtrics EX Architect, and Google AI credentials.\n\nBorn and raised in Indiana, Rob has been married for 33 years and is a proud father of four children and two dogs. Outside of work, he enjoys tackling family house renovation projects, playing the drums, and experimenting with starter-level vibe-coding.",
     socialMediaLinks: {
-      linkedin: "https://www.linkedin.com/in/jamie-gibson-123456789/",
+      linkedin: "https://www.linkedin.com/in/robgking/",
+    },
+  },
+  {
+    id: 7,
+    name: 'Therese "TJ" Cagle',
+    jobTitle: "Director of Fundraising",
+    location: "Quad Cities, USA",
+    image: ThereseCagle,
+    content1:
+      "Therese \"TJ\" Cagle brings more than 15 years of experience in instructional design and Learning Management System (LMS) support, along with two years in administration and organizational operations. Her experience spans healthcare, including emergency registration, insurance verification, and physician liaison training. While serving as a Senior Technical Support Analyst and Knowledge Base Coordinator at CSC, she raised two children. Most recently, she managed training schedules and apprentice on-the-job training tracking on the Convergence LMS for Arconic. Working across so many departments helps her see the whole organization and spot where processes stall.\n\nTJ joined the KeelWorks Board in July 2026 and leads the Foundation's fundraising as Director of Fundraising. She guides funding governance and impact metrics across 20 active initiatives and is building a WIOA/PIRL-aligned grant pipeline, a Salesforce Grant Tracker, and an Alumni Care database. She also helped launch The Maiden Voyage, KeelWorks' first alumni giving campaign, in support of the Kakuma KeelMaster program. Earlier, as an Instructional Design Specialist, she built Open edX quality workflows and onboarding. She is spearheading Foundation-wide certificate programs, supporting the redesign of the current website for funder readiness, and initiating the first Grant Acquisitions PM Training programs that share team metrics aligned with global and national standards. She was named Associate of the Month in July 2026.\n\nHer design work applies Universal Design for Learning, accessibility standards, and trauma-informed practice to reach underserved learners, including programs in Kenya, with interest in other locations.\n\nTJ holds a Master of Science in Instructional Design and Technology (4.0 GPA) and a Post-Baccalaureate Certificate in Workforce Learning and Performance from Western Illinois University. She is a member of AFP Quad Cities and lives in the Quad Cities.",
+    socialMediaLinks: {
+      linkedin: "https://www.linkedin.com/in/therese-cagle-4101sbd7891/",
     },
   },
 ];
 
 const Members = () => {
+  const [expandedMembers, setExpandedMembers] = useState({});
+
   return (
     <div className="w-screen flex justify-center md:items-center flex-col">
       <div className="max-w-[3000px] text-[2rem] leading-[2.5rem] md:text-[3.5rem] md:leading-[4rem] lg:text-[4rem] lg:leading-[4.5rem] font-bold text-[#2E2E2E] mb-[4rem] mt-[4rem] mx-[1rem]">
         Current Board Members
       </div>
       <div className="max-w-[1050px] h-full flex flex-col items-center justify-center gap-[2rem] mx-[1rem] md:mx-[2rem] lg:mx-[8rem]">
-        {volunteers.map((volunteer, index) => (
-          <div
-            key={index}
-            className={`w-full flex flex-col justify-center lg:justify-between items-end mb-[4rem] ${
-              index % 2 === 0
-                ? "md:flex md:flex-row-reverse md:items-start"
-                : "md:flex md:flex-row md:items-start"
-            } gap-[4rem]`}
-          >
-            <ImageFrame
-              image={volunteer.image}
-              name={volunteer.name}
-              index={index}
-            />
-            <div className="flex flex-col gap-[1rem] w-full md:w-[45%] max-w-[500px] mt-[1.5rem]">
-              <h6 className="font-bold text-[2.5rem] leading-8">
-                {volunteer.name}
-              </h6>
-              <h6 className="text-1 leading-8">{volunteer.jobTitle}</h6>
-              <div className="flex gap-2">
-                <IoLocationOutline color="#212121" size={25} />
-                <h6 className="text-1 leading-8">{volunteer.location}</h6>
-              </div>
-              {/* *************** Social Media Links ****************** */}
-              <div className="flex gap-4">
-                <a
-                  href={volunteer.socialMediaLinks.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-10 h-10 flex items-center justify-center border-2 border-black rounded-full "
+        {volunteers.map((volunteer, index) => {
+          const words = volunteer.content1.trim().split(/\s+/);
+          const isExpandable = words.length > BIO_PREVIEW_WORDS;
+          const isExpanded = Boolean(expandedMembers[volunteer.id]);
+          const bio = isExpanded
+            ? volunteer.content1
+            : `${words.slice(0, BIO_PREVIEW_WORDS).join(" ")}${
+                isExpandable ? "…" : ""
+              }`;
+
+          return (
+            <div
+              key={volunteer.id}
+              className={`w-full flex flex-col justify-center lg:justify-between items-end mb-[4rem] ${
+                index % 2 === 0
+                  ? "md:flex md:flex-row-reverse md:items-start"
+                  : "md:flex md:flex-row md:items-start"
+              } gap-[4rem]`}
+            >
+              <ImageFrame
+                image={volunteer.image}
+                name={volunteer.name}
+                index={index}
+              />
+              <div className="flex flex-col gap-[1rem] w-full md:w-[45%] max-w-[500px] mt-[1.5rem]">
+                <h6 className="font-bold text-[2.5rem] leading-8">
+                  {volunteer.name}
+                </h6>
+                <h6 className="text-1 leading-8">{volunteer.jobTitle}</h6>
+                <div className="flex gap-2">
+                  <IoLocationOutline color="#212121" size={25} />
+                  <h6 className="text-1 leading-8">{volunteer.location}</h6>
+                </div>
+                {/* *************** Social Media Links ****************** */}
+                <div className="flex gap-4">
+                  <a
+                    href={volunteer.socialMediaLinks.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-10 h-10 flex items-center justify-center border-2 border-black rounded-full "
+                  >
+                    <FaLinkedinIn />
+                  </a>
+                </div>
+                <p
+                  id={`member-bio-${volunteer.id}`}
+                  className="text-[1rem] whitespace-pre-line"
                 >
-                  <FaLinkedinIn />
-                </a>
+                  {bio}
+                </p>
+                {isExpandable && (
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    aria-controls={`member-bio-${volunteer.id}`}
+                    onClick={() =>
+                      setExpandedMembers((current) => ({
+                        ...current,
+                        [volunteer.id]: !current[volunteer.id],
+                      }))
+                    }
+                    className="flex items-center gap-2 self-start font-semibold text-[#006699] hover:underline"
+                  >
+                    {isExpanded ? "Read less" : "Read more"}
+                    <IoIosArrowDown
+                      aria-hidden="true"
+                      className={`transition-transform duration-200 ${
+                        isExpanded ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                )}
               </div>
-              <p className="text-[1rem] whitespace-pre-line">
-                {volunteer.content1}
-              </p>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
