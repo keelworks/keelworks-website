@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import ImageFrame from "../../../Components/ImageFrame/ImageFrame";
+import { useState } from "react";
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
 import Volunteer1 from "../../../assets/images/Get-Involved/Volunteer1.jpg";
 import Volunteer2 from "../../../assets/images/Get-Involved/Volunteer2.png";
@@ -8,8 +8,6 @@ import Volunteer4 from "../../../assets/images/Get-Involved/Madelyn.png";
 import Volunteer5 from "../../../assets/images/Get-Involved/Likith.png";
 import Volunteer6 from "../../../assets/images/Get-Involved/Thota-S.png";
 import Volunteer7 from "../../../assets/images/Get-Involved/Fredi-S.png";
-
-const charLimit = 300;
 
 const volunteers = [
   {
@@ -88,65 +86,113 @@ const volunteers = [
   },
 ];
 
-const VolunteersSay = () => {
-  const [expandedIds, setExpandedIds] = useState(new Set());
+const orderedVolunteers = [
+  volunteers.find((volunteer) => volunteer.name === "Fredimanuel"),
+  ...volunteers.filter((volunteer) => volunteer.name !== "Fredimanuel"),
+];
 
-  const toggleExpand = (id) =>
-    setExpandedIds((prev) => {
-      const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
-      return next;
-    });
+const VolunteersSay = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const volunteer = orderedVolunteers[activeIndex];
+  const testimonialParagraphs = [
+    volunteer.content1,
+    volunteer.content2,
+    volunteer.content3,
+  ].filter(Boolean);
+
+  const showVolunteer = (index) => {
+    setActiveIndex(
+      (index + orderedVolunteers.length) % orderedVolunteers.length,
+    );
+  };
 
   return (
-    <div className="w-screen flex justify-start md:justify-center md:items-center flex-col">
-      <h2 className="max-w-[3000px] my-[2rem] md:my-[4rem] mx-[1rem] md:mx-[2rem] lg:mx-[8rem] text-[2rem] md:text-6xl font-bold">
-        What Our Volunteers Say
-      </h2>
+    <section className="w-full bg-white px-6 pb-16 pt-12">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="mb-8 mt-0 text-3xl font-bold text-[#2E2E2E] md:mb-16 md:text-5xl">
+          What Our Volunteers Say
+        </h2>
 
-      <div className="max-w-[1050px] flex flex-col items-center gap-[2rem] mx-[1rem] md:mx-[2rem] lg:mx-[8rem]">
-        {volunteers.map((v, idx) => {
-          const isExpanded = expandedIds.has(v.id);
-          const fullText = [v.content1, v.content2, v.content3].filter(Boolean).join(" ");
-          const shortText =
-            fullText.length > charLimit ? fullText.slice(0, charLimit) + "…" : fullText;
-
-          return (
-            <div
-              key={v.id}
-              className={`w-full flex flex-col lg:justify-between items-start mb-[4rem] gap-[4rem] ${
-                idx % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-              }`}
-            >
-              {/* portrait */}
-              <ImageFrame image={v.image} name={v.name} lastName={v.lastName} index={idx} />
-
-              {/* text column */}
-              <div className="flex flex-col gap-[1rem] w-full md:w-[45%] max-w-[500px] lg:mt-[1.5rem]">
-                <h6 className="font-bold text-[2.5rem] leading-8">Meet</h6>
-                <h6 className="font-bold text-[2.5rem] leading-8">{v.name}</h6>
-
-                <p className="text-[1.25rem] mt-4">
-                  {isExpanded ? fullText : shortText}
-                  {fullText.length > charLimit && (
-                    <button
-                      onClick={() => toggleExpand(v.id)}
-                      aria-expanded={isExpanded}
-                      className="ml-2 font-semibold hover:underline focus:underline text-linkColor"
-                    >
-                      {isExpanded ? "Read Less" : "Read More"}
-                    </button>
-                  )}
-                </p>
-
-                <p className="text-[1.25rem] mt-4">{v.signatureLine1}</p>
-                <p className="text-[1.25rem] leading-none">{v.signatureLine2}</p>
-              </div>
+        <div className="rounded-2xl border border-grey300 bg-[#FBFCFD] p-5 md:p-8">
+          <div
+            className="grid items-center gap-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-12"
+            aria-live="polite"
+          >
+            <div className="relative mx-auto w-full max-w-[340px] md:mx-0">
+              <div className="absolute inset-0 translate-x-3 translate-y-3 bg-primary500" />
+              <img
+                src={volunteer.image}
+                alt={`${volunteer.name} ${volunteer.lastName}`}
+                className="relative aspect-[4/5] w-full object-cover"
+              />
             </div>
-          );
-        })}
+
+            <div>
+              <h3 className="mb-5 text-3xl font-bold text-[#2E2E2E] md:text-4xl">
+                Meet {volunteer.name}
+              </h3>
+              <blockquote className="space-y-4 text-lg leading-relaxed text-[#555555]">
+                {testimonialParagraphs.map((paragraph, index) => (
+                  <p key={`${volunteer.id}-paragraph-${index}`}>{paragraph}</p>
+                ))}
+              </blockquote>
+              <p className="mt-6 text-base text-[#555555]">
+                {volunteer.signatureLine1}
+              </p>
+              <p className="mt-1 text-lg font-semibold text-[#2E2E2E]">
+                {volunteer.signatureLine2}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 flex items-center justify-between border-t border-grey300 pt-5">
+            <div
+              role="group"
+              aria-label="Choose a volunteer testimonial"
+              className="flex items-center gap-2"
+            >
+              {orderedVolunteers.map((item, index) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => showVolunteer(index)}
+                  aria-label={`Show ${item.name}'s testimonial`}
+                  aria-pressed={index === activeIndex}
+                  className={`h-2.5 rounded-full transition-all ${
+                    index === activeIndex
+                      ? "w-8 bg-primary500"
+                      : "w-2.5 bg-grey400 hover:bg-primary400"
+                  }`}
+                />
+              ))}
+              <span className="ml-2 text-sm tabular-nums text-[#646464]">
+                {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                {String(orderedVolunteers.length).padStart(2, "0")}
+              </span>
+            </div>
+
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => showVolunteer(activeIndex - 1)}
+                aria-label="Previous volunteer testimonial"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-grey400 text-[#2E2E2E] transition hover:border-primary500 hover:text-primary500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary500"
+              >
+                <FaChevronLeft aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => showVolunteer(activeIndex + 1)}
+                aria-label="Next volunteer testimonial"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-primary500 text-white transition hover:bg-primary400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary500"
+              >
+                <FaChevronRight aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 
