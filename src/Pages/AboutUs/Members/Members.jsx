@@ -5,6 +5,7 @@ import Volunteer4 from "../../../assets/images/About-Us/Ibrahima-D.jpg";
 import Volunteer5 from "../../../assets/images/About-Us/Abdul-K.jpg";
 import RobKing from "../../../assets/images/About-Us/Rob-King.png";
 import ThereseCagle from "../../../assets/images/About-Us/Therese-Cagle.jpeg";
+import IldephonseMalumalu from "../../../assets/images/About-Us/Ildephonse-Malumalu.png";
 
 import { useState } from "react";
 import { FaLinkedinIn } from "react-icons/fa";
@@ -90,7 +91,7 @@ const volunteers = [
   {
     id: 7,
     name: 'Therese "TJ" Cagle',
-    jobTitle: "Director of Fundraising",
+    jobTitle: "Director of Fundraising | AFP Member",
     location: "Quad Cities, USA",
     image: ThereseCagle,
     content1:
@@ -98,6 +99,15 @@ const volunteers = [
     socialMediaLinks: {
       linkedin: "https://www.linkedin.com/in/therese-cagle-4101sbd7891/",
     },
+  },
+  {
+    id: 8,
+    name: "Ildephonse Malumalu",
+    jobTitle: "Kenya Coordinator, KeelWorks",
+    location: "Kakuma, Kenya",
+    image: IldephonseMalumalu,
+    content1:
+      "Ildephonse Malumalu is the Founder of Humanity Action for Resilience (HAR), a refugee-led and community-based organization working to strengthen opportunities for refugees and host communities in Kenya through education, livelihoods, and health initiatives. As a Congolese national who has lived in Kenya as a refugee since 2016, his personal journey has shaped his commitment to humanitarian action, community empowerment, and creating opportunities for people to build better futures.\n\nHe also serves as KeelWorks' Program Director and Kenya Site Coordinator, supporting the coordination and implementation of initiatives that promote learning, skills development, and community participation.\n\nIldephonse's professional experience in Kenya includes working with the Lutheran World Federation (LWF), where he served in social work and community development, gaining practical experience in supporting vulnerable individuals and strengthening community-based initiatives.\n\nAcademically, he holds a Diploma in Education from the Democratic Republic of the Congo and in International Organization Management from the University of Geneva. He also completed KeelWorks' Grant Acquisition Training on 21 August 2026.\n\nHe is committed to building inclusive and sustainable initiatives, fostering meaningful partnerships, and ensuring that refugees and host communities in Kakuma, Kenya have access to opportunities that enable them to learn, develop their skills, and become active contributors to their communities.",
   },
 ];
 
@@ -144,16 +154,18 @@ const Members = () => {
                   <h6 className="text-1 leading-8">{volunteer.location}</h6>
                 </div>
                 {/* *************** Social Media Links ****************** */}
-                <div className="flex gap-4">
-                  <a
-                    href={volunteer.socialMediaLinks.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="w-10 h-10 flex items-center justify-center border-2 border-black rounded-full "
-                  >
-                    <FaLinkedinIn />
-                  </a>
-                </div>
+                {volunteer.socialMediaLinks?.linkedin && (
+                  <div className="flex gap-4">
+                    <a
+                      href={volunteer.socialMediaLinks.linkedin}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="w-10 h-10 flex items-center justify-center border-2 border-black rounded-full "
+                    >
+                      <FaLinkedinIn />
+                    </a>
+                  </div>
+                )}
                 <p
                   id={`member-bio-${volunteer.id}`}
                   className="text-[1rem] whitespace-pre-line"
