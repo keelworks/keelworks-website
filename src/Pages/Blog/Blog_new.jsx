@@ -1,36 +1,64 @@
 /*****************************************************************
- * Blog_new.jsx  –  KeelWorks “Blogs / Media” page
- *  ▸ Newsletter : opens PDF when you click the card
+ * Blog_new.jsx  –  KeelWorks “News & Insights” page
+ *  ▸ Newsletter : opens PDF or newsletter page in a new tab
  *  ▸ Article    : paginated posts from blog.keelworks.org
- *  ▸ Media      : YouTube rows from Google-Sheet Apps Script
+ *  ▸ Videos     : linked YouTube video cards
  *****************************************************************/
-import { useState, useEffect, lazy, Suspense } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useEffect, useRef } from "react";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { newsLetters } from "./data";
 import initialArticles from "./initialArticles.json"; // first 9 mapped items
 
-const YouTube = lazy(() => import("react-youtube"));
-
 const WP_BASE = "https://blog.keelworks.org/wp-json/wp/v2/posts?_embed";
-const SHEET_URL =
-  "https://script.google.com/macros/s/AKfycbyTqWa2lpBigwckddK4ZpIY-UK1LzjbtrG56D_IWTxRVN9Kd47MkN4YdRjeu52DrYU3TA/exec";
+
+const VIDEOS = [
+  {
+    title: "What Is Keelworks?",
+    videoId: "QJkUZk8oeIs",
+    url: "https://youtu.be/QJkUZk8oeIs?si=0-7RcXNx_n1bTEkx",
+  },
+  {
+    title: "What Does Keelworks Do?",
+    videoId: "Ye_C8EnRYdY",
+    url: "https://youtu.be/Ye_C8EnRYdY?si=Xd2WA2vXiyPd6mgH",
+  },
+  {
+    title: "How Are We Different?",
+    videoId: "HAunsHSZ7Dg",
+    url: "https://youtu.be/HAunsHSZ7Dg?si=2_J-9MM85h0kotlR",
+  },
+  {
+    title: "Why Should We Care?",
+    videoId: "nigswfFgzzI",
+    url: "https://youtu.be/nigswfFgzzI?si=0IvfkhzHNP97QDpT",
+  },
+  {
+    title: "What Was The Inspiration Behind Keelworks Foundation?",
+    videoId: "n4RaJjD2rFQ",
+    url: "https://youtu.be/n4RaJjD2rFQ?si=JPmn3fEkOQNekVTw",
+  },
+  {
+    title: "Why I Started Keelworks",
+    videoId: "Jsu5ixtCwnI",
+    url: "https://youtu.be/Jsu5ixtCwnI?si=8_2Fz1_h5PzGp9D_",
+  },
+];
 
 /* Inline SVG placeholder (3:2) to avoid visible alt text when images are missing/broken */
 const FALLBACK_IMG =
   "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'%3E%3Crect width='100%25' height='100%25' fill='%23EEF2F7'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='central' font-family='Arial' font-size='42' fill='%2390A3B1'%3EKeelWorks%3C/text%3E%3C/svg%3E";
 
 export default function Blog_new() {
-  const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState("Newsletters");
   const [activePage, setActivePage] = useState(1);
+  const [activeVideo, setActiveVideo] = useState(null);
+  const modalCloseRef = useRef(null);
+  const modalTriggerRef = useRef(null);
 
   // Start with pre-fetched first page (already mapped: {title,date,image,link})
   const [articles, setArticles] = useState(initialArticles);
-  const [videos, setVideos] = useState([]);
 
   const [refreshingA, setRefreshingA] = useState(true);
-  const [loadingV, setLoadingV] = useState(true);
 
   const ITEMS_PER_PAGE = 9;
 
@@ -78,38 +106,11 @@ export default function Blog_new() {
     })();
   }, []);
 
-  // Fetch media only when Media tab is active
-  useEffect(() => {
-    if (activeFilter !== "Media") return;
-    setLoadingV(true);
-    fetch(SHEET_URL)
-      .then((r) => r.json())
-      .then((rows) =>
-        setVideos(
-          rows
-            .filter((r) => r.videoId)
-            .map((r) => ({
-              ...r,
-              date: new Date(r.date).toLocaleDateString("en-US", {
-                month: "short",
-                day: "numeric",
-                year: "numeric",
-              }),
-            }))
-        )
-      )
-      .catch((e) => {
-        console.error("Sheet fetch error:", e);
-        setVideos([]);
-      })
-      .finally(() => setLoadingV(false));
-  }, [activeFilter]);
-
   // Build list & pagination
   const masterList = {
     Newsletters: newsLetters,
     Articles: articles,
-    Media: loadingV ? Array(3).fill({ skeleton: true }) : videos,
+    Videos: VIDEOS,
   }[activeFilter];
 
   const totalPages = Math.max(1, Math.ceil(masterList.length / ITEMS_PER_PAGE));
@@ -122,8 +123,45 @@ export default function Blog_new() {
   // Reset to page 1 when switching tabs
   useEffect(() => setActivePage(1), [activeFilter]);
 
-  const open = (url) =>
-    url?.startsWith("/") ? navigate(url) : window.open(url, "_blank");
+  useEffect(() => {
+    if (!activeVideo) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setActiveVideo(null);
+        requestAnimationFrame(() => modalTriggerRef.current?.focus());
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    modalCloseRef.current?.focus();
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [activeVideo]);
+
+  const open = (url) => {
+    if (!url) return;
+    const destination = url.startsWith("/")
+      ? `${window.location.origin}${url}`
+      : url;
+    window.open(destination, "_blank", "noopener,noreferrer");
+  };
+
+  const openVideoModal = (video, trigger) => {
+    modalTriggerRef.current = trigger;
+    setActiveVideo(video);
+  };
+
+  const closeVideoModal = () => {
+    setActiveVideo(null);
+    requestAnimationFrame(() => modalTriggerRef.current?.focus());
+  };
 
   return (
     <div className="w-screen bg-white flex justify-center">
@@ -132,7 +170,7 @@ export default function Blog_new() {
           {/* Header */}
           <header className="w-full md:w-[755px] flex flex-col items-center gap-5 px-4">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold">
-              Blogs
+              News & Insights
             </h1>
             <p className="text-center text-sm md:text-lg">
               Discover stories, insights and media from the KeelWorks
@@ -142,7 +180,7 @@ export default function Blog_new() {
 
           {/* Tabs */}
           <nav className="w-full flex justify-center mb-6">
-            {["Newsletters", "Articles", "Media"].map((t) => (
+            {["Newsletters", "Articles", "Videos"].map((t) => (
               <button
                 key={t}
                 onClick={() => setActiveFilter(t)}
@@ -171,7 +209,7 @@ export default function Blog_new() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 w-full max-w-[1170px]">
               {/* Newsletter / Article cards */}
-              {activeFilter !== "Media" &&
+              {activeFilter !== "Videos" &&
                 paginatedItems.map((item, i) =>
                   item.skeleton ? (
                     <div
@@ -213,46 +251,43 @@ export default function Blog_new() {
                   )
                 )}
 
-              {/* Media cards */}
-              {activeFilter === "Media" && (
-                <Suspense fallback={<div>Loading videos…</div>}>
-                  {paginatedItems.map((vid, i) =>
-                    vid.skeleton ? (
-                      <div
-                        key={i}
-                        className="h-[310px] bg-gray-100 animate-pulse rounded-lg"
+              {/* Video cards */}
+              {activeFilter === "Videos" && (
+                paginatedItems.map((video) => (
+                  <article
+                    key={video.videoId}
+                    data-video-id={video.videoId}
+                    role="button"
+                    tabIndex={0}
+                    className="bg-white rounded-lg shadow-md overflow-hidden hover:cursor-pointer"
+                    onClick={(event) => openVideoModal(video, event.currentTarget)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        openVideoModal(video, event.currentTarget);
+                      }
+                    }}
+                  >
+                    <div className="relative w-full aspect-[3/2] bg-gray-100">
+                      <img
+                        src={`https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg`}
+                        alt={video.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover"
                       />
-                    ) : (
-                      <article
-                        key={i}
-                        className="bg-white rounded-lg shadow-md overflow-hidden"
-                      >
-                        <YouTube
-                          videoId={vid.videoId}
-                          opts={{
-                            width: "100%",
-                            height: "200",
-                            playerVars: { rel: 0, modestbranding: 1 },
-                          }}
-                        />
-                        <div className="p-5 flex flex-col items-center gap-3">
-                          <h3 className="text-lg font-semibold text-center">
-                            {vid.title}
-                          </h3>
-                          <p className="text-xs text-gray-500">{vid.date}</p>
-                          <button
-                            onClick={() =>
-                              open(`https://youtu.be/${vid.videoId}`)
-                            }
-                            className="bg-white border border-gray-400 text-gray-500 rounded-full px-8 py-2 text-sm font-bold hover:bg-[#077A85] hover:text-white transition-colors"
-                          >
-                            Watch on YouTube
-                          </button>
-                        </div>
-                      </article>
-                    )
-                  )}
-                </Suspense>
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-black/75 text-2xl text-white shadow-lg">
+                          ▶
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-8 flex flex-col items-center">
+                      <h3 className="text-lg font-semibold text-center">
+                        {video.title}
+                      </h3>
+                    </div>
+                  </article>
+                ))
               )}
             </div>
           </section>
@@ -282,6 +317,55 @@ export default function Blog_new() {
                 </button>
               </div>
             </footer>
+          )}
+          {activeVideo && (
+            <div
+              className="fixed inset-0 z-[300] flex items-center justify-center bg-black/75 p-4"
+              onMouseDown={(event) => {
+                if (event.target === event.currentTarget) {
+                  closeVideoModal();
+                }
+              }}
+            >
+              <div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="video-modal-title"
+                className="relative w-full max-w-[960px] rounded-lg bg-white p-3 shadow-2xl sm:p-5"
+              >
+                <button
+                  ref={modalCloseRef}
+                  type="button"
+                  onClick={closeVideoModal}
+                  aria-label="Close video"
+                  className="absolute right-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/75 text-2xl font-light text-white hover:bg-[#077A85] focus:outline-none focus:ring-2 focus:ring-white"
+                >
+                  ×
+                </button>
+                <div className="aspect-video w-full overflow-hidden bg-black">
+                  <iframe
+                    title={activeVideo.title}
+                    src={`https://www.youtube-nocookie.com/embed/${activeVideo.videoId}`}
+                    className="h-full w-full border-0"
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  />
+                </div>
+                <div className="pt-4 text-center">
+                  <h2 id="video-modal-title" className="mb-3 font-semibold text-fontPrimary">
+                    {activeVideo.title}
+                  </h2>
+                  <a
+                    href={`https://www.youtube.com/watch?v=${activeVideo.videoId}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block rounded-full bg-white px-8 py-2 text-sm font-bold text-gray-500 border border-gray-400 hover:bg-[#077A85] hover:text-white"
+                  >
+                    Watch on YouTube
+                  </a>
+                </div>
+              </div>
+            </div>
           )}
         </div>
       </div>

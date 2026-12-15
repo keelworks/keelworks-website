@@ -191,7 +191,7 @@ const Footer = () => {
               Our Solutions
             </Link>
             <Link to="/blog" className="text-white hover:text-gray-500">
-              Blog
+              News & Insights
             </Link>
             <Link
               to="/success_stories"
