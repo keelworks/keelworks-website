@@ -114,7 +114,7 @@ const Navbar = () => {
                   to="blog"
                   className="text-white hover:text-yellow-400 transition duration-[200ms] ease-linear"
                 >
-                  Blogs
+                  News & Insights
                 </Link>
               </li>
               <li>

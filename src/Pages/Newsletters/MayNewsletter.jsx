@@ -316,7 +316,7 @@ Congratulations and thank you, Sam!!`,
               href="https://keelworks.org/blog"
               className="block text-sm font-medium mb-1 hover:underline"
             >
-              Blog
+              News & Insights
             </a>
             <a
               href="https://keelworks.org/success_stories"
