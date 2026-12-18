@@ -26,3 +26,9 @@ dist-ssr
 
 # Environment files
 .env
+
+# Prototype and header comparison files
+KW-Website-Redesign/
+Prototyping/
+header-checklist.md
+header-checklist-home.md

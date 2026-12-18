@@ -4,6 +4,71 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --kw-header-height: 80px;
+  --kw-header-content-width: 1500px;
+  --kw-header-mobile-content-width: 1280px;
+  --kw-header-horizontal-gutter: 20px;
+  --kw-header-mobile-gutter: 14px;
+  --kw-header-inner-gap: 16px;
+  --kw-header-background: #066a71;
+  --kw-header-gold: #f0be42;
+  --kw-header-white: #fff;
+  --kw-header-ink: #212121;
+  --kw-header-donate-hover: #f7cb61;
+  --kw-header-heart-color: #c62828;
+  --kw-header-burst-color: #d62828;
+  --kw-header-ring-color: rgba(150, 150, 150, 0.35);
+  --kw-header-shadow: 0 4px 18px rgba(0, 64, 71, 0.18);
+  --kw-header-menu-border: rgba(255, 255, 255, 0.22);
+  --kw-header-menu-background: rgba(255, 255, 255, 0.11);
+  --kw-header-mobile-border: rgba(255, 255, 255, 0.18);
+  --kw-header-mobile-row-border: rgba(255, 255, 255, 0.15);
+  --kw-header-nav-hover: rgba(255, 255, 255, 0.12);
+  --kw-header-font-family: "Lato", Arial, sans-serif;
+  --kw-header-font-size: 16px;
+  --kw-header-desktop-nav-size: clamp(15px, 1.1vw, 17px);
+  --kw-header-line-height: 1.5;
+  --kw-header-nav-font-weight: 600;
+  --kw-header-mobile-font-weight: 700;
+  --kw-header-donate-font-weight: 800;
+  --kw-header-logo-width: clamp(168px, 14vw, 218px);
+  --kw-header-logo-max-height: 64px;
+  --kw-header-logo-mobile-width: 225px;
+  --kw-header-logo-small-width: 195px;
+  --kw-header-logo-small-height: 58px;
+  --kw-header-logo-narrow-width: 165px;
+  --kw-header-nav-gap: clamp(6px, 1vw, 18px);
+  --kw-header-nav-item-padding: 2px;
+  --kw-header-target-size: 44px;
+  --kw-header-nav-item-radius: 8px;
+  --kw-header-active-underline-width: 24px;
+  --kw-header-active-underline-height: 2px;
+  --kw-header-active-underline-offset: 5px;
+  --kw-header-menu-glyph-size: 28px;
+  --kw-header-menu-radius: 10px;
+  --kw-header-donate-height: 44px;
+  --kw-header-donate-padding: 16px;
+  --kw-header-donate-gap: 7px;
+  --kw-header-heart-size: 20px;
+  --kw-header-ring-size: 17px;
+  --kw-header-ring-border: 1.5px;
+  --kw-header-dot-size: 4px;
+  --kw-header-heart-transition: 300ms;
+  --kw-header-burst-duration: 650ms;
+  --kw-header-burst-easing: cubic-bezier(0.2, 0.65, 0.3, 1);
+  --kw-header-donate-focus: #066a71;
+  --kw-header-donate-focus-width: 3px;
+  --kw-header-donate-focus-offset: 4px;
+  --kw-header-focus-color: #f0be42;
+  --kw-header-focus-width: 3px;
+  --kw-header-focus-offset: 3px;
+  --kw-header-mobile-row-height: 49px;
+  --kw-header-mobile-row-padding: 9px 8px;
+  --kw-header-mobile-panel-padding: 8px 20px 20px;
+  --kw-header-mobile-donate-offset: 15px;
+}
+
 html {
   font-family: "Inter", sans-serif;
 }
