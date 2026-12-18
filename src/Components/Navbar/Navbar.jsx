@@ -1,167 +1,260 @@
-import { useState, useRef, useEffect } from "react";
-import logo from "../../assets/images/KeelWorks-logo-color.png";
-// *** Black & White Logo ***
-// import logo from "../../assets/images/KeelWorks-Logo.png";
-import { FaBars, FaTimes } from "react-icons/fa";
-import { Link } from "react-router-dom";
+/* eslint-disable react/prop-types -- header helpers use fixed, internal props. */
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import logo from "../../assets/images/KeelWorks-logo-home.webp";
+import "./Navbar.css";
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const menuRef = useRef(null);
+const donationUrl =
+  "https://www.every.org/keelworks-foundation?utm_campaign=donate-link&method=card%2Cbank%2Cpaypal%2Cvenmo%2Cgift%2Cstocks%2Cdaf#/donate/card";
 
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
+const navigationItems = [
+  { label: "Home", to: "/" },
+  { label: "About Us", to: "/about" },
+  { label: "Get Involved", to: "/getinvolved" },
+  { label: "Opportunities", to: "/getinvolved#opportunities" },
+  { label: "Our Solutions", to: "/oursolutions" },
+  { label: "News & Insights", to: "/blog" },
+  { label: "Success Stories", to: "/success_stories" },
+  { label: "Values", to: "/values" },
+  { label: "Contact Us", to: "/contactus" },
+];
 
-  // ******** handeling click outside menu (closing menu) ***********
+const burstPoints = [
+  [0, -34],
+  [23, -25],
+  [35, 0],
+  [24, 25],
+  [0, 35],
+  [-24, 25],
+  [-35, 0],
+  [-23, -25],
+];
+
+function usePrefersReducedMotion() {
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+
   useEffect(() => {
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () =>
+      setPrefersReducedMotion(mediaQuery.matches);
+
+    mediaQuery.addEventListener("change", updatePreference);
+    return () => mediaQuery.removeEventListener("change", updatePreference);
   }, []);
 
-  const handleClickOutside = (event) => {
-    if (menuRef.current && !menuRef.current.contains(event.target)) {
-      setIsOpen(false);
-    }
+  return prefersReducedMotion;
+}
+
+function useDonateHeartBurst(prefersReducedMotion) {
+  const [burstKey, setBurstKey] = useState(0);
+  const [isBursting, setIsBursting] = useState(false);
+
+  const startBurst = () => {
+    if (prefersReducedMotion) return;
+    setBurstKey((key) => key + 1);
+    setIsBursting(true);
   };
-  // *****************************************************************
+
+  return {
+    burstKey,
+    isBursting,
+    startBurst,
+    stopBurst: () => setIsBursting(false),
+  };
+}
+
+function HeartIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="kw-header__heart"
+      focusable="false"
+      viewBox="0 0 24 24"
+    >
+      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" />
+    </svg>
+  );
+}
+
+function DonateLink({ className = "", onClick, prefersReducedMotion }) {
+  const { burstKey, isBursting, startBurst, stopBurst } =
+    useDonateHeartBurst(prefersReducedMotion);
 
   return (
-    <nav className="fixed top-0 left-0 h-[5rem] w-full bg-black text-fontPrimary z-[100] flex items-center justify-center">
-      <div className="relative w-full max-w-[3000px] flex justify-between mx-4 md:mx-8">
-        <a href="/">
-          <div className="flex flex-col md:flex-row items-center text-white font-bold">
-            <img src={logo} alt="logo" className="h-12 md:h-16" />
-            {/* <h1 className="text-[1rem] md:text-2xl md:ps-4">KeelWorks</h1> */}
-          </div>
-        </a>
-        <div className="flex items-center gap-6">
-          <button
-            className="md:block w-[80px] h-[36px] bg-[#825E8B] rounded-full hover:bg-[#825E8B]/80 hover:text-yellow-400 transition duration-[300ms] ease-linear text-[1rem] text-white font-semibold"
-            onClick={() => {
-              window.open(
-                "https://www.every.org/keelworks-foundation?utm_campaign=donate-link&method=card%2Cbank%2Cpaypal%2Cpay%2Cvenmo%2Cgift%2Cstocks%2Cdaf#/donate",
-                "_blank",
-              );
-            }}
-          >
-            Donate
-          </button>
-          {/* <button
-            disabled
-            // className="hidden md:block w-[80px] h-[36px] border-primary500 border-solid border-[4px] rounded-full hover:bg-primary300 transition duration-[300ms] ease-linear text-[1rem] text-primary500 hover:text-fontSecondary font-semibold"
-            className="hidden md:block w-[80px] h-[36px] border-greyCustom border-solid border-[4px] rounded-full transition duration-[300ms] ease-linear text-[1rem] text-greyCustom hover:text-greyCustom font-semibold"
-          >
-            Login
-          </button> */}
+    <a
+      className={`kw-header__donate ${className}`}
+      href={donationUrl}
+      onBlur={stopBurst}
+      onClick={onClick}
+      onFocus={startBurst}
+      onPointerEnter={startBurst}
+      onPointerLeave={stopBurst}
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      <span
+        aria-hidden="true"
+        className={`kw-header__heart-burst${isBursting ? " is-active" : ""}`}
+        key={burstKey}
+      >
+        <span className="kw-header__heart-ring" />
+        {burstPoints.map(([x, y], index) => (
+          <span
+            className="kw-header__heart-dot"
+            key={index}
+            style={{ "--kw-dx": `${x}px`, "--kw-dy": `${y}px` }}
+          />
+        ))}
+        <HeartIcon />
+      </span>
+      <span>Donate</span>
+    </a>
+  );
+}
 
-          <div className="text-[2rem] cursor-pointer text-white flex items-center justify-center">
-            {isOpen ? (
-              <FaTimes onClick={toggleMenu} />
-            ) : (
-              <FaBars onClick={toggleMenu} />
-            )}
-          </div>
-        </div>
+function isNavigationItemActive(item, routeIsActive, location) {
+  if (!routeIsActive) return false;
 
-        {isOpen ? (
-          <div
-            ref={menuRef}
-            className="absolute top-[4rem] right-[-2rem] lg:right-0 bg-black p-5 rounded-bl-[17px] md:rounded-b-[17px] shadow-[5px_2px_5px_5px_rgba(0,0,0,0.3)]"
-          >
-            <ul className="flex flex-col mt-3 gap-5">
-              {/* <li className="md:hidden">
-                <button className="w-[116px] h-[47px] bg-primary500 rounded-full hover:bg-primary300 transition duration-[300ms] ease-linear text-[#101828] font-semibold">
-                  Donate
-                </button>
-              </li> */}
-              <li>
-                <Link
-                  to="about"
-                  className="text-white hover:text-yellow-400 transition duration-[200ms] ease-linear"
-                >
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="getinvolved"
-                  className="text-white hover:text-yellow-400 transition duration-[200ms] ease-linear"
-                >
-                  Get Involved
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="getinvolved#opportunities"
-                  className="text-white hover:text-yellow-400 transition duration-[200ms] ease-linear"
-                >
-                  Opportunities
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="oursolutions"
-                  className="text-white hover:text-yellow-400 transition duration-[200ms] ease-linear"
-                >
-                  Our Solutions
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="blog"
-                  className="text-white hover:text-yellow-400 transition duration-[200ms] ease-linear"
-                >
-                  News & Insights
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="success_stories"
-                  className="text-white hover:text-yellow-400 transition duration-[200ms] ease-linear"
-                >
-                  Success Stories
-                </Link>
-              </li>
-              {/* <li>
-                <Link
-                  to="getinvolved#faq"
-                  className="text-white hover:text-yellow-400 transition duration-[200ms] ease-linear"
-                >
-                  FAQ
-                </Link>
-              </li> */}
-              <li>
-                <Link
-                  to="values"
-                  className="text-white hover:text-yellow-400 transition duration-[200ms] ease-linear"
-                >
-                  Values
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="contactus"
-                  className="text-white hover:text-yellow-400 transition duration-[200ms] ease-linear"
-                >
-                  Contact Us
-                </Link>
-              </li>
-              {/* <li className="md:hidden">
-                <button
-                  // className="w-[116px] h-[47px] border-primary500 border-solid border-[4px] rounded-full hover:bg-primary300 transition duration-[300ms] ease-linear text-primary500 hover:text-fontSecondary font-semibold"
-                  className="w-[116px] h-[47px] border-greyCustom border-solid border-[4px] rounded-full transition duration-[300ms] ease-linear text-greyCustom hover:text-greyCustom font-semibold"
-                >
-                  Login
-                </button>
-              </li> */}
-            </ul>
-          </div>
-        ) : null}
+  if (item.to === "/getinvolved") {
+    return location.hash !== "#opportunities";
+  }
+
+  if (item.to === "/getinvolved#opportunities") {
+    return location.hash === "#opportunities";
+  }
+
+  return true;
+}
+
+function NavigationLink({ item, location, mobile, onSelect }) {
+  const className = mobile
+    ? "kw-header__mobile-link"
+    : "kw-header__nav-link";
+  const active = location.pathname === item.to.split("#")[0] &&
+    isNavigationItemActive(item, true, location);
+
+  return (
+    <NavLink
+      aria-current={active ? "page" : "false"}
+      className={({ isActive }) =>
+        `${className}${
+          isNavigationItemActive(item, isActive, location) ? " is-active" : ""
+        }`
+      }
+      end
+      onClick={onSelect}
+      to={item.to}
+    >
+      <span className="kw-header__link-label">{item.label}</span>
+    </NavLink>
+  );
+}
+
+const Navbar = () => {
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const location = useLocation();
+  const menuButtonRef = useRef(null);
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape" && isMobileOpen) {
+        setIsMobileOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isMobileOpen]);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 1249) setIsMobileOpen(false);
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const closeMenu = () => setIsMobileOpen(false);
+
+  return (
+    <header className="kw-site-header">
+      <div className="kw-header__inner">
+        <Link
+          aria-label="KeelWorks - Home"
+          className="kw-header__logo-link"
+          onClick={closeMenu}
+          to="/"
+        >
+          <img alt="KeelWorks" src={logo} />
+        </Link>
+
+        <nav
+          aria-label="Primary navigation"
+          className="kw-header__desktop-nav"
+        >
+          {navigationItems.map((item) => (
+            <NavigationLink
+              item={item}
+              key={item.label}
+              location={location}
+              onSelect={closeMenu}
+            />
+          ))}
+        </nav>
+
+        <DonateLink
+          className="kw-header__desktop-donate"
+          onClick={closeMenu}
+          prefersReducedMotion={prefersReducedMotion}
+        />
+
+        <button
+          aria-controls="mobile-navigation"
+          aria-expanded={isMobileOpen}
+          aria-label={
+            isMobileOpen ? "Close navigation menu" : "Open navigation menu"
+          }
+          className="kw-header__menu-button"
+          onClick={() => setIsMobileOpen((open) => !open)}
+          ref={menuButtonRef}
+          type="button"
+        >
+          <span aria-hidden="true" className="kw-header__menu-glyph" />
+        </button>
       </div>
-    </nav>
+
+      <nav
+        aria-label="Mobile navigation"
+        className="kw-header__mobile-nav"
+        hidden={!isMobileOpen}
+        id="mobile-navigation"
+      >
+        <div className="kw-header__mobile-inner">
+          {navigationItems.map((item) => (
+            <NavigationLink
+              item={item}
+              key={item.label}
+              location={location}
+              mobile
+              onSelect={closeMenu}
+            />
+          ))}
+          <DonateLink
+            className="kw-header__mobile-donate"
+            onClick={closeMenu}
+            prefersReducedMotion={prefersReducedMotion}
+          />
+        </div>
+      </nav>
+    </header>
   );
 };
+
 export default Navbar;
