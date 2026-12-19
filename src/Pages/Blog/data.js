@@ -20,8 +20,64 @@ import newsLetterImageFeb26 from "../../assets/images/Newsletters/February2026/N
 import newsLetterImageMar26 from "../../assets/images/Blogs/Newsletter-Mar2026.png";
 import newsLetterImageApr26 from "../../assets/images/Blogs/Newsletter-Apr2026.png";
 import newsLetterImageMay26 from "../../assets/images/Blogs/Newsletter-May2026.png";
+import newsLetterImageJune26 from "../../assets/images/Newsletters/2026/Newsletter-June2026.png";
+import newsLetterImageJuly26 from "../../assets/images/Newsletters/2026/Newsletter-July2026.png";
+import newsLetterImageAug26 from "../../assets/images/Newsletters/2026/Newsletter-Aug2026.png";
+import newsLetterImageSep26 from "../../assets/images/Newsletters/2026/Newsletter-Sep2026.png";
+import newsLetterImageOct26 from "../../assets/images/Newsletters/2026/Newsletter-Oct2026.png";
+import newsLetterImageNov26 from "../../assets/images/Newsletters/2026/Newsletter-Nov2026.png";
+import newsLetterImageDec26 from "../../assets/images/Newsletters/2026/Newsletter-Dec2026.png";
 
 export const newsLetters = [
+  {
+    id: 1029,
+    title: "December 2026",
+    description: "December's Newsletter",
+    image: newsLetterImageDec26,
+    htmlLink: "https://newsletters.keelworks.org/Newsletter/Dec26-newsletterWeb.html",
+  },
+  {
+    id: 1028,
+    title: "November 2026",
+    description: "November's Newsletter",
+    image: newsLetterImageNov26,
+    htmlLink: "https://newsletters.keelworks.org/Newsletter/Nov26-newsletterWeb.html",
+  },
+  {
+    id: 1027,
+    title: "October 2026",
+    description: "October's Newsletter",
+    image: newsLetterImageOct26,
+    htmlLink: "https://newsletters.keelworks.org/Newsletter/Oct26-newsletterWeb.html",
+  },
+  {
+    id: 1026,
+    title: "September 2026",
+    description: "September's Newsletter",
+    image: newsLetterImageSep26,
+    htmlLink: "https://newsletters.keelworks.org/Newsletter/Sep26-newsletterWeb.html",
+  },
+  {
+    id: 1025,
+    title: "August 2026",
+    description: "August's Newsletter",
+    image: newsLetterImageAug26,
+    htmlLink: "https://newsletters.keelworks.org/Newsletter/Aug26-newsletterWeb.html",
+  },
+  {
+    id: 1024,
+    title: "July 2026",
+    description: "July's Newsletter",
+    image: newsLetterImageJuly26,
+    htmlLink: "https://newsletters.keelworks.org/Newsletter/July26-newsletterWeb.html",
+  },
+  {
+    id: 1023,
+    title: "June 2026",
+    description: "June's Newsletter",
+    image: newsLetterImageJune26,
+    htmlLink: "https://newsletters.keelworks.org/Newsletter/June26-newsletterWeb.html",
+  },
   {
     id: 1022,
     title: "May 2026",
