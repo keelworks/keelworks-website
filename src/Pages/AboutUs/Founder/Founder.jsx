@@ -16,7 +16,7 @@ const founderInfo = [
 
 const Founder = () => {
   return (
-    <div className="w-screen lg:min-h-[800px] mt-[5rem] bg-white flex justify-center items-center font-Inter">
+    <div className="w-screen lg:min-h-[800px] mt-[88px] bg-white flex justify-center items-center font-Inter">
       <div className="w-full max-w-[3000px] h-full overflow-hidden relative bg-white flex flex-col justify-center items-center">
         <div className="mx-[1rem] md:mx-[2rem] lg:mx-[8rem]">
           <div className="flex items-start md:items-center justify-center flex-col xl:h-full w-full h-full">

@@ -65,7 +65,7 @@ const Faq = () => {
 
   return (
     <div
-      className="w-screen  mt-[5rem] bg-grey200 flex justify-center items-center flex-col"
+      className="w-screen mt-[88px] bg-grey200 flex justify-center items-center flex-col"
       id="faq"
     >
       <div className="w-full max-w-[3000px] flex flex-col items-center justify-center overflow-hidden">

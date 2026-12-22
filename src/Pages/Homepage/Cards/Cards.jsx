@@ -72,7 +72,7 @@ const Cards = () => {
 
       {/* KeelWorks Solutions */}
       <div className="w-screen flex flex-col items-center bg-white">
-        <h2 className="w-full text-center text-4xl md:text-5xl lg:text-6xl font-bold pt-[3.5rem] pb-10">
+        <h2 className="w-full text-center text-4xl md:text-5xl lg:text-6xl font-bold text-[#212121] pt-[3.5rem] pb-10">
           The <span className="text-primary500">KeelWorks </span>Solutions
         </h2>
 

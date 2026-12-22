@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { FaExternalLinkAlt } from "react-icons/fa";
 
 const Hero = () => (
-  <div className="w-screen lg:min-h-[800px] mt-[5rem] bg-white flex justify-center items-center font-Inter">
+  <div className="w-screen lg:min-h-[800px] mt-[88px] bg-white flex justify-center items-center font-Inter">
     <div className="w-full max-w-[3000px] h-full overflow-hidden relative bg-white flex justify-center items-start">
       <div className="flex items-start md:items-center justify-center flex-col xl:h-full w-full h-full mx-[1rem] md:mx-[2rem] lg:mx-[8rem]">
         {/* ────────────── Heading & Intro ────────────── */}
@@ -41,10 +41,10 @@ const Hero = () => (
                   "_blank",
                 )
               }
-              aria-label="Explore options for making a donation"
+              aria-label="Donate now"
               className="flex items-center mt-2 font-bold text-[1rem] hover:underline focus:underline text-[#006699]"
             >
-              Explore Now
+              Donate Now
             </button>
 
             <div className="absolute top-0 right-0 h-full w-px bg-[#A5A5A5] hidden lg:block" />
@@ -75,8 +75,6 @@ const Hero = () => (
             <p className="text-[1rem] text-[#646464]">
               Encourage others to donate
             </p>
-            <p className="text-[1rem] text-[#646464]">or volunteer</p>
-
             <div className="absolute top-0 right-0 h-full w-px bg-[#A5A5A5] hidden lg:block" />
           </div>
 

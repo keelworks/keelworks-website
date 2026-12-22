@@ -3,9 +3,9 @@ import { Link } from "react-router-dom";
 
 const Banner = () => {
   return (
-    <div className="w-screen h-[calc(100vh-5rem)] bg-black flex justify-center">
+    <div className="w-screen h-[calc(100vh-88px)] bg-black flex justify-center">
       <div
-        className="relative w-screen max-w-[3000px] h-[calc(100vh-5rem)] overflow-hidden bg-center bg-no-repeat bg-cover md:bg-left xl:bg-[size:150%]"
+        className="relative w-screen max-w-[3000px] h-[calc(100vh-88px)] overflow-hidden bg-center bg-no-repeat bg-cover md:bg-left xl:bg-[size:150%]"
         style={{
           backgroundImage: `url(${banner_pic})`,
         }}
@@ -33,7 +33,7 @@ const Banner = () => {
               </button>
               <Link
                 to="/getinvolved"
-                className="w-[156px] h-[47px] border-[#8A639B] border-solid border-[4px] rounded-full flex justify-center items-center hover:bg-[#8A639B] transition duration-[150ms] ease-linear text-white font-bold bg-transparent"
+                className="w-[156px] h-[47px] rounded-full flex justify-center items-center bg-[#8A639B] hover:bg-[#8A639B]/80 transition duration-[150ms] ease-linear text-white font-semibold"
               >
                 Get Involved
               </Link>

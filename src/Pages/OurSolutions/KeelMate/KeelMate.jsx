@@ -23,7 +23,7 @@ const roles = [
 const KeelMate = () => {
   return (
     <div
-      className="w-screen h-auto bg-white md:bg-grey300 md:mt-[5rem] flex flex-col justify-center items-center"
+      className="w-screen h-auto bg-white md:bg-grey300 md:mt-[88px] flex flex-col justify-center items-center"
       id="keelMate"
     >
       <div className="w-full max-w-[3000px] h-full flex flex-col items-center overflow-hidden relative justify-center gap-[3rem] ">
