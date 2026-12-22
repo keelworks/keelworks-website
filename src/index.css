@@ -5,7 +5,7 @@
 @tailwind utilities;
 
 :root {
-  --kw-header-height: 80px;
+  --kw-header-height: 88px;
   --kw-header-content-width: 1500px;
   --kw-header-mobile-content-width: 1280px;
   --kw-header-horizontal-gutter: 20px;

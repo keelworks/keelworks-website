@@ -1,7 +1,7 @@
 const Hero = () => {
   // const navigate = useNavigate();
   return (
-    <div className="w-screen lg:min-h-[800px] mt-[5rem] bg-white flex justify-center items-center font-Inter">
+    <div className="w-screen lg:min-h-[800px] mt-[88px] bg-white flex justify-center items-center font-Inter">
       <div className="w-full max-w-[3000px] h-full overflow-hidden relative bg-white flex justify-center items-start">
         <div className="max-w-[1600px] flex items-start md:items-center justify-center flex-col xl:h-full h-full mx-[1rem] md:mx-[2rem] lg:mx-[8rem]">
           <div>
