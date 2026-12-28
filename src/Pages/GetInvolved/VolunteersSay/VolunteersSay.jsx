@@ -110,7 +110,7 @@ const VolunteersSay = () => {
     <section className="w-full bg-white px-6 pb-16 pt-12">
       <div className="mx-auto max-w-6xl">
         <h2 className="mb-8 mt-0 text-3xl font-bold text-[#2E2E2E] md:mb-16 md:text-5xl">
-          What Our Volunteers Say
+          What Our Associates Say
         </h2>
 
         <div className="rounded-2xl border border-grey300 bg-[#FBFCFD] p-5 md:p-8">

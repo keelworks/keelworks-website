@@ -6,7 +6,7 @@ const BecomeVolunteer = () => {
         <div className="max-w-[1600px] h-full mb-[18rem] md:my-10">
           <div className="flex items-center justify-start md:justify-center">
             <h1 className="font-bold text-[#2E2E2E] text-[2rem] md:text-[3.56rem] my-[2rem] mx-[1rem]">
-              Become a Volunteer
+              Become an Associate
             </h1>
           </div>
           <div className="relative flex flex-col items-center mx-[1rem] lg:mx-[8rem] lg:mb-20 ">
@@ -20,7 +20,7 @@ const BecomeVolunteer = () => {
             <div className="absolute bottom-[-40%] left-0 md:bottom-[-6rem] w-[90%] md:w-[30rem] bg-primary500">
               <div className="p-6 md:p-8 xl:p-12 text-start text-white flex flex-col justify-center items-center h-full">
                 <p className="font-bold text-[1.25rem] sm:text-[2.5rem] leading-tight ">
-                  Volunteers are invaluable to KeelWorks.
+                  Associates are invaluable to KeelWorks.
                 </p>
                 <p className="text-[1.25rem] sm:text-[1.562rem] mt-6 md:mt-12 leading-loose">
                   They keep our programs going. See the list of needs and sign
