@@ -32,7 +32,7 @@ const Hero = () => (
             <h1 className="text-[2rem] md:text-[2.5rem] font-bold text-[#646464]">
               01
             </h1>
-            <p className="text-[1rem] text-[#646464]">Making a donation</p>
+            <p className="text-[1rem] text-[#646464]">Making a Donation</p>
 
             <button
               onClick={() =>
@@ -55,7 +55,7 @@ const Hero = () => (
             <h1 className="text-[2rem] md:text-[2.5rem] font-bold text-[#646464]">
               02
             </h1>
-            <p className="text-[1rem] text-[#646464]">Become a volunteer</p>
+            <p className="text-[1rem] text-[#646464]">Become an Associate</p>
 
             <Link
               to="/getinvolved#opportunities"
@@ -73,7 +73,7 @@ const Hero = () => (
               03
             </h1>
             <p className="text-[1rem] text-[#646464]">
-              Encourage others to donate
+              Encourage Others to Donate
             </p>
             <div className="absolute top-0 right-0 h-full w-px bg-[#A5A5A5] hidden lg:block" />
           </div>

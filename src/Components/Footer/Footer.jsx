@@ -16,6 +16,12 @@ const Footer = () => {
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isBackToTopVisible, setIsBackToTopVisible] = useState(false);
+  const [currentEasternYear, setCurrentEasternYear] = useState(() =>
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      year: "numeric",
+    }).format(new Date()),
+  );
   var master_url =
     "https://script.google.com/macros/s/AKfycbxKix0Bf8-1P3hjlO0l-A_NyLBje2WmcPGH_1iPbcN-RU73lrPI8ETOs6U5lUWUq3rE/exec";
 
@@ -29,8 +35,20 @@ const Footer = () => {
       passive: true,
     });
 
+    const updateEasternYear = () => {
+      setCurrentEasternYear(
+        new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/New_York",
+          year: "numeric",
+        }).format(new Date()),
+      );
+    };
+
+    const easternYearInterval = window.setInterval(updateEasternYear, 60_000);
+
     return () => {
       window.removeEventListener("scroll", updateBackToTopVisibility);
+      window.clearInterval(easternYearInterval);
     };
   }, []);
 
@@ -183,7 +201,7 @@ const Footer = () => {
         </nav>
       </div>
       <div className="legal">
-        KeelWorks Foundation © 2025. All rights reserved. KeelWorks is a
+        KeelWorks Foundation © {currentEasternYear}. All rights reserved. KeelWorks is a
         501(c)(3) charitable foundation (EIN: 80-0325606).
       </div>
       <button
